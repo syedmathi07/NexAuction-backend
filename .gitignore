@@ -1,0 +1,57 @@
+# ==========================================
+# NexAuction .gitignore
+# ==========================================
+
+# --- .NET Core Build Artifacts ---
+# In folders mein compiled code hota hai jo har PC par naya banta hai
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+
+# --- Environment Variables & Secrets (SABSE ZAROORI) ---
+# .env file ko kabhi GitHub par nahi bhejna chahiye
+.env
+*.env.local
+*.env.development.local
+
+# --- Visual Studio Specific ---
+# User-specific settings aur cache
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+.vs-code/
+
+# --- VS Code Specific ---
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# --- Database & Migrations Cache ---
+# EF Core ki machine-specific files
+*.db
+*.db-shm
+*.db-wal
+
+# --- Logs ---
+# In-memory logging ke ilawa agar koi file logs bante hain
+*.log
+logs/
+obj/debug/
+
+# --- Operating System Files ---
+# Windows aur Mac ke faltu shortcut files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Docker ---
+# Docker compose ki temporary files (Lekin docker-compose.yml ko ignore NAHI karna)
+.dockerignore
+
+# --- User Specific / Backup ---
+*.bak
+*.tmp
+*.temp

@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:latest
+    container_name: NexAuction-redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: NexAuction-rabbit
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    restart: always
+
+
+#       Jab koi user aapka project download karke docker-compose up chalata hai, toh niche diye gaye steps background mein automatically hote hain:
+# 1. Docker Compose Kaise Kaam Karta Hai?
+# Read: Docker Compose aapki .yml file ko parhta hai.
+# Pull: Woh dekhta hai ke aapne image: redis aur image: rabbitmq likha hai. Agar user ke computer par ye images pehle se nahi hain, toh Docker unhein Docker Hub (Internet) se automatically download (pull) kar leta hai.
+# Create & Start: Download hone ke baad, Docker wahi containers banata hai jo aapne file mein likhe hain, wahi ports open karta hai (6379, 5672), aur wahi names rakhta hai.
+# Nateeja: User ko kuch bhi manually install ya configure nahi karna parta. Sirf ek command se uska infrastructure (Redis + RabbitMQ) bilkul aapke jaisa ho jata hai.
+# 2. User ko kya chahiye hoga?
+# User ke paas sirf ye 2 cheezein honi chahiye:
+# Docker Desktop (ya Docker Engine) install ho aur chal raha ho.
+# Aapka project folder (jismein docker-compose.yml file mojood ho).
+# 3. Interview mein "Professional Answer" kaise dena hai?
+# Agar interviewer puche ke "Docker Compose ka kya faida hai?", toh aap kahein:
+# "Sir, Docker Compose 'Environment Reproducibility' ensure karta hai. Maine NexAuction mein isliye use kiya takay mera infrastructure 'as a code' define ho jaye. Ab koi bhi developer sirf docker-compose up chala kar wahi exact environment (Redis/RabbitMQ) create kar sakta hai jo mere paas hai. Is se 'It works on my machine' wala masla hamesha ke liye khatam ho jata hai."
+# 4. Ek Choti si Tip (Port Conflict)
+# Kabhi kabhi user ke computer par pehle se koi Redis chal raha ho toh error aa sakta hai. Lekin standard practice yahi hai ke hum standard ports (6379, 5672) hi rakhte hain.
+# Step-by-Step test karein (Khud check karne ke liye):
+# Apne chalte huye Redis aur RabbitMQ containers delete kar dein.
+# Terminal mein jayein jahan docker-compose.yml hai.
+# Likhein: docker-compose up -d (-d matlab background mein chalayein).
+# Aap dekhenge ke Docker Desktop mein naye containers khud-ba-khud ban gaye hain.
